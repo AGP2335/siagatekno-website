@@ -77,6 +77,7 @@ section.wrap{padding-block:72px}
 /* ---------- Hero ---------- */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:100svh;padding-top:130px}
 section.hero.wrap{padding-top:130px}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.5rem)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 .76rem "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:18px}
 .dot,.pulse{width:8px;height:8px;border-radius:50%;background:#8fe3c0;box-shadow:0 0 0 0 rgba(143,227,192,.6);animation:pulse 2s infinite;flex:none}
 @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -87,13 +88,9 @@ section.hero.wrap{padding-top:130px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:.86rem;color:var(--sage)}
 .ticks li::before{content:"✓";margin-right:8px;color:var(--cloud)}
 
-.stage{position:relative;transform-style:preserve-3d;will-change:transform;padding-block:44px}
-.console{padding:18px}
 .bar{display:flex;align-items:center;gap:7px}
 .bar i{width:11px;height:11px;border-radius:50%;background:var(--slate);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .bar span{margin-left:auto;font:.72rem "JetBrains Mono",monospace;color:var(--sage)}
-pre{margin-top:14px;padding:20px;border-radius:16px;background:rgba(8,17,28,.55);font:.86rem/2.1 "JetBrains Mono",monospace;color:var(--cloud);white-space:pre-wrap;min-height:15.8em}
-pre .c{color:var(--sage)} pre .ok{color:#8fe3c0}
 .float{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:18px;line-height:1.3;animation:bob 6s ease-in-out infinite alternate}
 .float.glass{position:absolute}
 .float small{display:block;color:var(--mist);font-size:.74rem}
@@ -111,7 +108,6 @@ pre .c{color:var(--sage)} pre .ok{color:#8fe3c0}
 .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{padding:28px}
 .wide{grid-column:span 2}
-.card svg{width:46px;height:46px;padding:11px;margin-bottom:20px;border-radius:14px;background:rgba(212,216,221,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);fill:none;stroke:var(--cloud);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .card p{margin-top:8px;color:var(--muted);font-size:.93rem}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .tags li{padding:4px 12px;border-radius:99px;border:1px solid rgba(212,216,221,.2);font:.74rem "JetBrains Mono",monospace;color:var(--mist)}
@@ -170,11 +166,7 @@ pre .c{color:var(--sage)} pre .ok{color:#8fe3c0}
 .shot .bar{padding:11px 14px}
 .shot img{width:100%;height:auto}
 
-/* ---------- Steps & FAQ ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.steps li{padding:26px}
-.steps li>span{display:grid;place-items:center;width:36px;height:36px;margin-bottom:22px;border-radius:50%;background:var(--cloud);color:var(--navy);font:700 .9rem Sora,sans-serif}
-.steps p{margin-top:8px;font-size:.9rem;color:var(--muted)}
+/* ---------- FAQ ---------- */
 details{margin-bottom:12px;border-radius:20px}
 summary{display:flex;justify-content:space-between;gap:16px;padding:20px 24px;font-weight:600;cursor:pointer;list-style:none;position:relative;z-index:1}
 summary::-webkit-details-marker{display:none}
@@ -210,7 +202,7 @@ option{background:var(--navy)}
 .hero-copy>:nth-child(3){animation-delay:140ms}
 .hero-copy>:nth-child(4){animation-delay:210ms}
 .hero-copy>:nth-child(5){animation-delay:280ms}
-.stage{animation:rise .9s var(--ease) 220ms both}
+.scene{animation:rise .9s var(--ease) 220ms both}
 @keyframes rise{from{opacity:0;translate:0 18px}}
 
 /* press: tombol mengecil cepat, kembali pelan */
@@ -239,6 +231,74 @@ summary:active{opacity:.7}
 details::details-content{height:0;overflow:hidden;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
 details[open]::details-content{height:auto}
 
+/* ---------- Ornamen 3D di hero ---------- */
+.scene{position:relative;aspect-ratio:1;perspective:900px}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.logo3d{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1828/2000;translate:-50% -50%;transform-style:preserve-3d}
+.logo3d img{position:absolute;inset:0;width:100%;height:100%}
+.f1{top:8%;right:0}
+.f2{bottom:8%;left:0;animation-delay:-3s}
+
+/* ---------- Ilustrasi beranimasi ---------- */
+.frame{margin-bottom:18px;border-radius:16px;background:radial-gradient(circle at 50% 0,rgba(127,163,184,.28),rgba(8,17,28,.4) 75%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.art{display:block;width:100%;height:130px;fill:none;stroke:var(--cloud);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art *{transform-box:fill-box;transform-origin:center}
+.art .fill{fill:#8fe3c0;stroke:none}
+.art .draw{stroke:#8fe3c0;stroke-width:3;stroke-dasharray:1;animation:draw 3.2s var(--ease) infinite}
+.art .draw.late{animation-name:draw-late}
+@keyframes draw{0%{stroke-dashoffset:1}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes draw-late{0%,25%{stroke-dashoffset:1}60%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.art .ping{stroke:#8fe3c0;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{scale:.5;opacity:1}to{scale:2;opacity:0}}
+.art .type{stroke:#9fc4da;stroke-width:4;stroke-dasharray:1;animation:type 3.6s steps(14) infinite}
+.art .t2{animation-delay:.4s}.art .t3{animation-delay:.8s}
+@keyframes type{0%{stroke-dashoffset:1}35%,100%{stroke-dashoffset:0}}
+.art .blink{stroke-width:4;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.art .wave{animation:wave 2s ease-in-out infinite}
+.art .w2{animation-delay:.25s}.art .w3{animation-delay:.5s}
+@keyframes wave{0%,100%{opacity:.18}45%{opacity:1;stroke:#8fe3c0}}
+.art .spin{animation:spin 8s linear infinite}
+.art .rev{animation-direction:reverse;animation-duration:6s}
+@keyframes spin{to{rotate:360deg}}
+.art .orbit{stroke:#9fc4da;stroke-dasharray:4 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.art .scan{stroke:#8fe3c0;opacity:.7;animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{to{translate:0 34px}}
+.art .drop{animation:drop 2.8s var(--ease) infinite}
+@keyframes drop{0%{translate:0 -10px;opacity:0}25%,55%{translate:0 0;opacity:1}85%,100%{translate:0 34px;opacity:0}}
+.art .pop{animation:pop 3.5s var(--ease) both}
+.art .p2{animation-delay:.6s}
+@keyframes pop{0%{scale:.4;opacity:0}18%,100%{scale:1;opacity:1}}
+.art .search{animation:search 3.2s ease-in-out infinite alternate}
+@keyframes search{50%{translate:30px -6px}100%{translate:14px 8px}}
+.art .pencil{animation:pencil 1.6s ease-in-out infinite alternate}
+@keyframes pencil{to{translate:-12px -7px;rotate:-6deg}}
+.art .lens{fill:rgba(127,163,184,.3)}
+.art .load{stroke:#8fe3c0;stroke-width:5;stroke-dasharray:1;animation:type 3s var(--ease) infinite}
+.art .spark{stroke:#8fe3c0;animation:wave 1.6s ease-in-out infinite}
+.unit .pic svg{animation:hover-float 4s ease-in-out infinite alternate}
+.unit:nth-child(2) .pic svg{animation-delay:-1s}.unit:nth-child(3) .pic svg{animation-delay:-2s}.unit:nth-child(4) .pic svg{animation-delay:-3s}
+@keyframes hover-float{from{translate:0 5px}to{translate:0 -5px}}
+
+/* ---------- Cerita cara kerja ---------- */
+.story{padding:22px}
+.tabs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tabs button{padding:8px 0;border:0;background:none;color:var(--sage);font:600 .86rem Manrope,sans-serif;text-align:left;cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff}
+.tabs i{display:block;height:3px;margin-top:8px;border-radius:3px;background:rgba(212,216,221,.18);overflow:hidden}
+.tabs i::after{content:"";display:block;height:100%;background:var(--cloud);transform:scaleX(0);transform-origin:left}
+.tabs [aria-selected=true] i::after{transform:scaleX(1)}
+.story.playing .tabs [aria-selected=true] i::after{animation:fill 4s linear}
+.story.paused .tabs i::after{animation-play-state:paused!important}
+@keyframes fill{from{transform:scaleX(0)}}
+.panel{display:none;text-align:center}
+.panel.on{display:block;animation:rise .5s var(--ease)}
+.panel .art{height:230px;margin-block:18px}
+.panel figcaption p{color:var(--muted)}
+html:not(.js) .tabs{display:none}
+html:not(.js) .panel{display:block}
+
 /* ---------- Responsive ---------- */
 @media (max-width:940px){
   .menu-btn{display:block}
@@ -258,7 +318,7 @@ details[open]::details-content{height:auto}
   .timeline li{display:flex;gap:18px}
   .node{flex:none;margin:0}
   .hero,.client,.contact,.plans{grid-template-columns:1fr}
-  .stage{margin-inline:12px}
+  .scene{width:min(440px,100%);margin-inline:auto}
   .bento,.steps,.units{grid-template-columns:repeat(2,1fr)}
   .f1{right:-6px}.f2{left:-6px}
 }
